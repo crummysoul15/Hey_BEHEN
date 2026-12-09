@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey, BEHEN! 💙</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 16px;color:#271848;font:1rem system-ui,sans-serif;background:radial-gradient(circle at 12% 12%,#ffd0e7,transparent 40%),radial-gradient(circle at 88% 86%,#abe9ff,transparent 45%),#ddd0ff;background-image:radial-gradient(#fff9 1px,transparent 1px),radial-gradient(circle at 12% 12%,#ffd0e7,transparent 45%),radial-gradient(circle at 88% 86%,#abe9ff,transparent 50%);background-size:22px 22px,auto,auto}
+main{width:min(100%,590px);padding:clamp(24px,6vw,52px);text-align:center;background:#fffaff;border:2px solid #382951;border-radius:34px;box-shadow:8px 9px 0 #835ab1}
+.stickers{display:flex;align-items:center;justify-content:center;gap:clamp(9px,4vw,25px);height:154px}
+.sticker{display:grid;place-items:center;border-radius:24px;width:58px;height:58px;border:2px solid #382951;box-shadow:3px 4px 0 #382951;background:#ffc7e6;transform:rotate(-14deg);font-size:29px}
+.sticker:last-child{background:#b8ecff;transform:rotate(15deg)}
+.face{display:grid;place-items:center;background:#ffe591;border:2px solid #382951;border-radius:50%;width:126px;height:126px;font-size:70px;box-shadow:5px 6px 0 #382951}
+h1{font-size:clamp(1.85rem,6vw,3.2rem);line-height:1.07;letter-spacing:-.045em;margin:24px 0 28px;text-wrap:balance}
+h1:focus{outline:none}
+.buttons{display:flex;justify-content:center;gap:14px}
+button{min-width:105px;min-height:48px;padding:10px 20px;border:2px solid #382951;border-radius:16px;box-shadow:3px 4px 0 #382951;background:#ffc7e6;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+button:first-child,#restart{background:#b9dfff}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:1px 1px 0 #382951}
+button:focus-visible{outline:3px solid #6129af;outline-offset:4px}
+progress{display:block;width:min(170px,65%);height:9px;margin:26px auto 0;accent-color:#7744ac}
+[hidden]{display:none!important}
+@keyframes pop{from{transform:scale(.82) rotate(-8deg)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .28s ease-out}}
+</style>
+<main>
+  <div class="stickers" aria-hidden="true"><span class="sticker">✨</span><span class="face" id="face">🤓</span><span class="sticker">💙</span></div>
+  <h1 id="message" tabindex="-1">Did you really like the colour of your hair BEHEN🤓?</h1>
+  <div id="choices" class="buttons"><button type="button" id="yes">Yes</button><button type="button" id="no">No</button></div>
+  <button type="button" id="restart" hidden>Play again</button>
+  <progress id="progress" max="10" value="0" aria-label="Follow-up progress" hidden></progress>
+</main>
+<script>
+const counts = ['once', 'twice', 'thrice', 'four times', 'five times', 'six times', 'seven times', 'eight times', 'nine times', 'ten times'];
+const question = 'Did you really like the colour of your hair BEHEN🤓?';
+const love = 'Oh, So cute, lots of love BEHEN🫶💙';
+const message = document.querySelector('#message');
+const choices = document.querySelector('#choices');
+const restart = document.querySelector('#restart');
+const progress = document.querySelector('#progress');
+const face = document.querySelector('#face');
+let step = 0;
+
+function show(text, emoji, finished = false) {
+  message.textContent = text;
+  face.textContent = emoji;
+  face.classList.remove('pop');
+  requestAnimationFrame(() => face.classList.add('pop'));
+  choices.hidden = finished;
+  restart.hidden = !finished;
+  progress.hidden = finished || step === 0;
+  progress.value = step;
+  message.focus();
+}
+
+document.querySelector('#yes').addEventListener('click', () => {
+  if (step === counts.length) {
+    show('Okay, you really love it, BEHEN! 💙', '🥳', true);
+    return;
+  }
+  const count = counts[step];
+  step += 1;
+  show(`Are you really sure, think ${count}?`, step % 2 ? '🤔' : '🤓');
+});
+document.querySelector('#no').addEventListener('click', () => show(love, '🫶', true));
+restart.addEventListener('click', () => {
+  step = 0;
+  show(question, '🤓');
+});
+</script>
+</html>
